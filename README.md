@@ -153,15 +153,17 @@ Day-parts were created from the hour in order_ts, using the assignment's boundar
     Evening: 19–21
     Night: 22–23
 
-SQL results
-day_part   delivered_orders  late_orders  compliance_pct
-Morning    3509              274          92.19
-Midday     3253              240          92.62
-Afternoon  3739              268          92.83
-Evening    7387              2197         70.26
-Night      1884              134          92.89
+### SQL Results
 
+| Day-part | Delivered Orders | Late Orders | Compliance |
+|---|---:|---:|---:|
+| Morning | 3509 | 274 | 92.19% |
+| Midday | 3253 | 240 | 92.62% |
+| Afternoon | 3739 | 268 | 92.83% |
+| Evening | 7387 | 2197 | 70.26% |
+| Night | 1884 | 134 | 92.89% |
 Evening is the clear outlier at 70.26% compliance, while every other day-part is above 92%.
+
 ## B2 — Dark-Store Cluster Analysis (SQL)
 
 Clusters were ranked within each city using a CTE and `DENSE_RANK() OVER (PARTITION BY city ORDER BY late_rate_pct DESC)`.
