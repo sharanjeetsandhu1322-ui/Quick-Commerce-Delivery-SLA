@@ -110,31 +110,40 @@ The overall and city-wise figures were independently reproduced in pandas and co
     Bengaluru: 9,825 delivered, 8,343 on time, 84.92%.
     Mumbai: 9,947 delivered, 8,316 on time, 83.60%.
 
-A4 — Stakeholder Analysis
-Stakeholder interest and influence
-Stakeholder	Main interest	Influence
-Regional Operations Director	Overall SLA performance across cities	High
-City Operations Heads	City-level delivery performance	High
-Dark-Store Managers	Store and cluster-level delays	Medium
-Finance Team	Cost of late deliveries and operational efficiency	Medium
-Data Team	Accurate analysis and reporting	Medium
-Power–interest grid and actions
+## A4 — Stakeholder Analysis
 
-    High power / high interest: Regional Operations Director and City Operations Heads. Action: Manage closely and involve in key decisions.
-    High power / lower interest: Finance Team. Action: Keep satisfied with cost and performance updates.
-    Lower power / high interest: Dark-Store Managers and Data Team. Action: Keep informed and involve in analysis and improvement work.
-    Low power / low interest: No major stakeholder identified currently. Action: Monitor when required.
+### Stakeholder Interest and Influence
 
-Ask / Need / Build
-Stakeholder	Ask	Need	Build
-Regional Operations Director	Are all cities meeting the 90% SLA target?	Overall and city-wise SLA performance	Executive SLA dashboard
-City Operations Heads	Which city needs improvement?	City and weekly performance comparison	City performance report
-Dark-Store Managers	Which clusters have the highest delays?	Cluster-level late-delivery details	Cluster performance report
-Finance Team	What is the operational cost impact?	Late-delivery and cost analysis	Cost impact summary
-Data Team	Are the calculations accurate?	Clean data and verified SQL results	Reproducible analysis pipeline
+| Stakeholder | Main interest | Influence |
+|---|---|---|
+| Regional Operations Director | Overall SLA performance across cities | High |
+| City Operations Heads | City-level delivery performance | High |
+| Dark-Store Managers | Store and cluster-level delays | Medium |
+| Finance Team | Cost of late deliveries and operational efficiency | Medium |
+| Data Team | Accurate analysis and reporting | Medium |
 
-Need sentence: The Regional Operations Director needs to review overall and city-wise SLA performance weekly so that operational priorities can be set against the 90% target.
-B1 — Day-Part Analysis (SQL)
+### Power–Interest Grid and Actions
+
+- **High power / high interest:** Regional Operations Director and City Operations Heads. Action: Manage closely and involve in key decisions.
+- **High power / lower interest:** Finance Team. Action: Keep satisfied with cost and performance updates.
+- **Lower power / high interest:** Dark-Store Managers and Data Team. Action: Keep informed and involve in analysis and improvement work.
+- **Low power / low interest:** No major stakeholder identified currently. Action: Monitor when required.
+
+### Ask / Need / Build
+
+| Stakeholder | Ask | Need | Build |
+|---|---|---|---|
+| Regional Operations Director | Are all cities meeting the 90% SLA target? | Overall and city-wise SLA performance | Executive SLA dashboard |
+| City Operations Heads | Which city needs improvement? | City and weekly performance comparison | City performance report |
+| Dark-Store Managers | Which clusters have the highest delays? | Cluster-level late-delivery details | Cluster performance report |
+| Finance Team | What is the operational cost impact? | Late-delivery and cost analysis | Cost impact summary |
+| Data Team | Are the calculations accurate? | Clean data and verified SQL results | Reproducible analysis pipeline |
+
+**Need sentence:** The Regional Operations Director needs to review overall and city-wise SLA performance weekly so that operational priorities can be set against the 90% target.
+
+---
+
+## B1 — Day-Part Analysis (SQL)
 
 Day-parts were created from the hour in order_ts, using the assignment's boundaries:
 
