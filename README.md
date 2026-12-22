@@ -1,5 +1,5 @@
 
-Quick-Commerce Delivery SLA Diagnostic
+## Quick-Commerce Delivery SLA Diagnostic
 
 Program: Applied AI & Data Intelligence
 Institution: Vishlesan i-Hub, IIT Patna
@@ -24,7 +24,7 @@ Dataset and Business Rules
     Cancelled orders remain in the cleaned dataset but are excluded from delivered-order SLA calculations.
     Checkpoint after cleaning: 20,432 rows, including 19,772 delivered and 660 cancelled orders.
 
-A1 — Data Cleaning
+## A1 — Data Cleaning
 
 Cleaning was performed in clean.py using pandas.
 Steps
@@ -55,7 +55,7 @@ Impact if a cleaning step were skipped
     If the cluster mapping were not added, cluster-level segmentation and ranking could not be performed reliably.
     If cancelled orders were included in the SLA denominator, compliance would be calculated against orders with no completed delivery time.
 
-A2 — SLA Compliance KPI Card
+## A2 — SLA Compliance KPI Card
 Field	Definition
 Name	Delivery SLA Compliance
 Definition	Percentage of delivered orders completed within 10 minutes
@@ -80,7 +80,7 @@ Compliance using < 10: 83.38%
 Compliance using <= 10: 84.26%
 
 The published definition is <= 10 because the assignment explicitly defines an order delivered in exactly 10 minutes as on time. The symbol matters: 173 orders sit exactly at 10 minutes and are included only when the inclusive rule is used.
-A3 — Baseline in SQL and Pandas
+## A3 — Baseline in SQL and Pandas
 
 The cleaned dataset was loaded into SQLite through analysis.py. Queries are stored in the sql/ folder.
 Overall SQL result
@@ -162,7 +162,7 @@ Evening    7387              2197         70.26
 Night      1884              134          92.89
 
 Evening is the clear outlier at 70.26% compliance, while every other day-part is above 92%.
-B2 — Dark-Store Cluster Analysis (SQL)
+## B2 — Dark-Store Cluster Analysis (SQL)
 
 Clusters were ranked within each city using a CTE and DENSE_RANK() OVER (PARTITION BY city ORDER BY late_rate DESC).
 City	Cluster	Delivered	Late	Late rate	Rank
@@ -176,7 +176,7 @@ Mumbai	Powai	2460	402	16.34%	3
 Mumbai	Bandra	2487	405	16.28%	4
 
 Bengaluru Whitefield stands apart: its 25.54% late rate is much higher than the other Bengaluru clusters, which range from 11.47% to 11.69%. Mumbai's ranks are mathematically valid but the rates are tightly grouped (16.28%–16.57%), so the small rank differences should not be treated as a meaningful operational separation without further evidence.
-B3 — Product Category Analysis (Pandas)
+## B3 — Product Category Analysis (Pandas)
 Category-wise compliance
 Category	Delivered	On-time	Compliance
 Fruits & Vegetables	3874	3102	80.07%
@@ -195,7 +195,7 @@ Ice Cream & Frozen	Bengaluru	71.11%	92.55%
 Ice Cream & Frozen	Mumbai	73.54%	94.75%
 
 Both categories perform worse in Evening than in other hours in both cities. The weakness therefore persists across the city split, but is particularly concentrated in Evening; this suggests the time-of-day pattern is an important part of the category result and does not establish a product-handling cause.
-B4 — Top Three Bottleneck Patterns
+## B4 — Top Three Bottleneck Patterns
 
 The impact measure is:
 
@@ -213,7 +213,7 @@ Rank 1 — Evening: Evening has 7,387 delivered orders and only 70.26% complianc
 Rank 2 — Bengaluru Whitefield: Whitefield has 2,478 delivered orders, 74.46% compliance and 242.85 excess late orders against the overall late-rate benchmark. Hypothesis: its delivery-distance profile may contribute to longer delivery times; distance is not proof of the cause and needs separate testing.
 
 Rank 3 — Mumbai Fruits & Vegetables: This segment has 1,968 delivered orders, 74.34% compliance and 195.15 excess late orders against the overall late-rate benchmark. Hypothesis: product preparation or handling may take longer, particularly during busy periods; the dataset has no preparation-stage timestamps to verify this.
-B5 — Confidence Interval Evidence Check
+## B5 — Confidence Interval Evidence Check
 
 For each segment and comparison group:
 
@@ -229,7 +229,7 @@ Ice Cream & Frozen vs Grocery & Staples, all hours	2387	5429	0.23	0.10 to 0.36	N
 Ice Cream & Frozen vs Grocery & Staples, outside Evening	1201	3441	-0.11	-0.25 to 0.02	Yes
 
 The first three bottleneck comparisons have intervals that exclude zero, indicating a difference in mean delivery time under this method's assumptions. Ice Cream & Frozen differs from Grocery & Staples over all hours, but the outside-Evening interval includes zero. This suggests its apparent overall weakness is closely associated with Evening performance rather than a clear difference outside Evening.
-C1 — Five Dashboard Worksheets
+## C1 — Five Dashboard Worksheets
 
 The Tableau dashboard is specified in dashboard_spec.md; it is a text specification, not an implemented interactive dashboard.
 Worksheet	Question answered	Chart type	Columns shelf	Rows shelf	Marks / colour	Filters	Values shown
@@ -238,7 +238,7 @@ Worksheet	Question answered	Chart type	Columns shelf	Rows shelf	Marks / colour	F
 3. Day-part	Which time period misses the promise?	Bar chart	Day-part	Compliance %	Bar; highlight Evening	City	Morning 92.19%, Midday 92.62%, Afternoon 92.83%, Evening 70.26%, Night 92.89%
 4. Cluster	Which clusters have the greatest risk?	Horizontal bar chart	Cluster	Excess late orders	Green at/above 90% compliance; red below 90%	City; Top-N	Bengaluru Whitefield: 242.85 excess late orders, 74.46% compliance; all eight clusters available
 5. Category	Which product categories underperform?	Bar chart	Category	Compliance %	Bar; highlight categories below target	City; day-part	Fruits & Vegetables 80.07%, Ice Cream & Frozen 83.07%, Personal Care & Household 84.82%, Grocery & Staples 85.56%, Dairy & Bakery 85.95%, Snacks & Beverages 86.06%
-C2 — Dashboard Interactivity and Annotations
+## C2 — Dashboard Interactivity and Annotations
 
     City filter: a single City filter applies to all five worksheets.
     Top-N parameter: integer parameter; default value 5; minimum 3; maximum 8. It limits the cluster chart to the top N clusters by excess late orders.
@@ -246,7 +246,7 @@ C2 — Dashboard Interactivity and Annotations
     Point annotation: “Evening compliance: 70.26%” at the Evening mark.
     Area annotation: “Evening is the major delivery-risk period” across the 19:00–21:59 day-part.
 
-C3 — Dashboard Layout and Refresh
+## C3 — Dashboard Layout and Refresh
 Placement order on a 1200 × 768 canvas
 
     Header with dashboard title and selected date range.
@@ -259,7 +259,7 @@ Placement order on a 1200 × 768 canvas
 This order puts the overall status first, then shows when performance changes and where the operational risk is concentrated.
 
 Refresh recommendation: Daily refresh using the latest completed delivery data. Real-time refresh is not recommended because this dashboard supports operational diagnosis rather than live order tracking; daily refresh avoids unnecessary processing cost while keeping performance information current.
-D1 — First-Read AI Prompt
+## D1 — First-Read AI Prompt
 
 Task: Analyse orders_raw.csv and identify data quality issues and headline delivery performance.
 
@@ -268,7 +268,7 @@ Context: The file contains order-level records with columns order_id (text), cus
 Constraints: Use only these columns; compute all figures with code; list assumptions rather than guessing; state when a number cannot be computed.
 
 Format: Report rows and columns, date range, column profile, quality issues, three headline numbers with the code used, and questions for the data owner.
-D2 — Audit of the Unverified AI Draft
+## D2 — Audit of the Unverified AI Draft
 
 Each of the eight supplied claims was checked against the dataset and executed SQL/Pandas outputs.
 #	Quoted claim	Correct statement / figure	Proof query or pandas check	Error type
@@ -280,7 +280,7 @@ Each of the eight supplied claims was checked against the dataset and executed S
 6	“Compliance fell from 86.5% in week 1 to 81.3% in week 4, a 12-point drop.”	It fell from 86.51% to 81.26%, a decline of 5.25 percentage points.	A3 weekly SQL output; 86.51 - 81.26 = 5.25.	Arithmetic / percentage-point error
 7	“Late deliveries are caused by a shortage of riders.”	Cause unknown. The dataset has no rider availability or staffing columns.	Inspect available columns; no rider or staffing field exists.	Unsupported causal claim
 8	“Delays are skyrocketing everywhere, so the worst cluster should be closed.”	Risk is not uniform: Evening compliance is 70.26%; Whitefield late rate is 25.54%. The data supports investigation, not closure.	B1 day-part results and B2 cluster results.	Overgeneralisation and unsupported recommendation
-D3 — Reusable Pipeline
+## D3 — Reusable Pipeline
 
 pipeline.py contains the required reusable functions:
 
@@ -294,7 +294,7 @@ python make_data.py
 python clean.py
 python pipeline.py
 Verified pipeline output
-D3 — RECONCILIATION CHECK
+## D3 — RECONCILIATION CHECK
 Raw rows: 20702
 Cleaned rows: 20432
 Rows removed: 270
@@ -312,7 +312,7 @@ Mumbai: 9947 delivered, 83.60%
 
 WORST CLUSTER
 Bengaluru Whitefield: 2478 delivered, 74.46% compliance
-E1 — Decision Memo
+## E1 — Decision Memo
 Decision Required
 
 Approve a focused investigation of Evening delivery performance, with Bengaluru's Whitefield cluster as the first cluster-level priority. Overall SLA compliance is below the 90% target.
@@ -341,7 +341,7 @@ Establish a baseline, review operational records, test improvement actions and c
 Limitations
 
 The apparent category weakness of Ice Cream & Frozen is less clear outside Evening: its outside-Evening comparison with Grocery & Staples has a confidence interval that includes zero. The data does not establish causes. Rider availability, staffing and preparation-stage details are unavailable; cause unknown.
-E2 — Manager Explainer
+## E2 — Manager Explainer
 
 Our overall delivery SLA compliance is 84.26%. This means that out of every 100 delivered orders, approximately 84 reached customers within the promised 10-minute limit, while around 16 were late.
 
@@ -350,7 +350,7 @@ The average delivery time was 7.68 minutes, which may appear good. However, an a
 A 95% confidence interval gives a range of plausible values for the difference between two groups' average delivery times. If the interval does not include zero, the observed difference is statistically distinguishable from zero at the 5% level under the method's assumptions. If it includes zero, the data does not provide clear evidence of a difference.
 
 These results identify where to investigate; they do not prove why delays happen.
-E3 — Extension: Weekly Evening Share and Compliance (X3)
+## E3 — Extension: Weekly Evening Share and Compliance (X3)
 Objective and method
 
 This analysis tests whether the share of Evening deliveries and Evening SLA compliance changed over the four study weeks. Only delivered orders are included. Evening is defined as 19:00–21:59. Evening share is Evening delivered orders divided by all delivered orders in that week. Compliance is calculated separately inside and outside Evening.
@@ -365,7 +365,7 @@ Interpretation
 Evening share increased from 35.09% to 40.60%, a rise of 5.51 percentage points. At the same time, Evening compliance fell from 75.81% to 64.91%, a decline of 10.90 percentage points. Outside-Evening compliance remained above 92% in every week.
 
 Both a rising Evening share and falling Evening compliance occurred alongside the overall week 1 to week 4 decline. This is an association, not proof that higher Evening volume caused lower compliance. Investigate Evening operations, allocation and capacity planning, and monitor both measures weekly against the 90% target.
-E4 — AI Usage Log and Validation
+## E4 — AI Usage Log and Validation
 Sources
 
 The analysis used the supplied raw orders and dark-stores datasets. Python, pandas and SQLite were used for cleaning, analysis and verification.
@@ -387,7 +387,7 @@ Incorrect figures, an unsupported customer-satisfaction metric and an unsupporte
 Analysis Limits
 
 AI suggestions were not treated as evidence. Reported findings were checked against the dataset and local outputs. The data does not establish the causes of delivery delays.
-E5 — Engineering and Documentation Quality
+## E5 — Engineering and Documentation Quality
 README and order
 
 This README contains the written responses in assignment order, labelled A1 through E5. Supporting files remain in the repository for detailed documentation and reproducibility.
@@ -432,7 +432,7 @@ Each SQL file begins with a comment naming the question it answers:
     b2_cluster.sql: cluster late-rate ranking within each city.
     b4_excess_late.sql: excess late orders across day-part, cluster and city-category segments.
 
-Final checks
+## Final checks
 
 The repository is public and the project is on branch main. Check that no passwords, API keys or private information are present and that the repository contains no unnecessary files.
 Conclusion
