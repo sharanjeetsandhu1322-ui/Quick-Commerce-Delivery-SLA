@@ -164,16 +164,18 @@ Night      1884              134          92.89
 Evening is the clear outlier at 70.26% compliance, while every other day-part is above 92%.
 ## B2 — Dark-Store Cluster Analysis (SQL)
 
-Clusters were ranked within each city using a CTE and DENSE_RANK() OVER (PARTITION BY city ORDER BY late_rate DESC).
-City	Cluster	Delivered	Late	Late rate	Rank
-Bengaluru	Whitefield	2478	633	25.54%	1
-Bengaluru	Koramangala	2473	289	11.69%	2
-Bengaluru	Indiranagar	2399	276	11.50%	3
-Bengaluru	HSR Layout	2475	284	11.47%	4
-Mumbai	Lower Parel	2534	420	16.57%	1
-Mumbai	Andheri West	2466	404	16.38%	2
-Mumbai	Powai	2460	402	16.34%	3
-Mumbai	Bandra	2487	405	16.28%	4
+Clusters were ranked within each city using a CTE and `DENSE_RANK() OVER (PARTITION BY city ORDER BY late_rate_pct DESC)`.
+
+| City | Cluster | Delivered Orders | Late Orders | Late Rate | Compliance | Rank |
+|---|---|---:|---:|---:|---:|---:|
+| Bengaluru | Whitefield | 2478 | 633 | 25.54% | 74.46% | 1 |
+| Bengaluru | Koramangala | 2473 | 289 | 11.69% | 88.31% | 2 |
+| Bengaluru | Indiranagar | 2399 | 276 | 11.50% | 88.50% | 3 |
+| Bengaluru | HSR Layout | 2475 | 284 | 11.47% | 88.53% | 4 |
+| Mumbai | Lower Parel | 2534 | 420 | 16.57% | 83.43% | 1 |
+| Mumbai | Andheri West | 2466 | 404 | 16.38% | 83.62% | 2 |
+| Mumbai | Powai | 2460 | 402 | 16.34% | 83.66% | 3 |
+| Mumbai | Bandra | 2487 | 405 | 16.28% | 83.72% | 4 |
 
 Bengaluru Whitefield stands apart: its 25.54% late rate is much higher than the other Bengaluru clusters, which range from 11.47% to 11.69%. Mumbai's ranks are mathematically valid but the rates are tightly grouped (16.28%–16.57%), so the small rank differences should not be treated as a meaningful operational separation without further evidence.
 ## B3 — Product Category Analysis (Pandas)
@@ -202,6 +204,46 @@ The impact measure is:
 Excess late orders = segment late orders − (segment delivered orders × overall late rate)
 
 The overall late rate is 3113 / 19772 (approximately 15.74%).
+### Day-part — All Segments
+
+| Segment | Delivered Orders | Late Orders | Excess Late Orders |
+|---|---:|---:|---:|
+| Evening | 7387 | 2197 | 1033.95 |
+| Night | 1884 | 134 | -162.63 |
+| Midday | 3253 | 240 | -272.17 |
+| Morning | 3509 | 274 | -278.47 |
+| Afternoon | 3739 | 268 | -320.69 |
+
+### Cluster — All Segments
+
+| City | Cluster | Delivered Orders | Late Orders | Excess Late Orders |
+|---|---|---:|---:|---:|
+| Bengaluru | Whitefield | 2478 | 633 | 242.85 |
+| Mumbai | Lower Parel | 2534 | 420 | 21.03 |
+| Mumbai | Andheri West | 2466 | 404 | 15.74 |
+| Mumbai | Powai | 2460 | 402 | 14.69 |
+| Mumbai | Bandra | 2487 | 405 | 13.43 |
+| Bengaluru | Koramangala | 2473 | 289 | -100.36 |
+| Bengaluru | Indiranagar | 2399 | 276 | -101.71 |
+| Bengaluru | HSR Layout | 2475 | 284 | -105.68 |
+
+### City × Category — All Segments
+
+| City | Category | Delivered Orders | Late Orders | Excess Late Orders |
+|---|---|---:|---:|---:|
+| Mumbai | Fruits & Vegetables | 1968 | 505 | 195.15 |
+| Bengaluru | Ice Cream & Frozen | 1176 | 213 | 27.84 |
+| Mumbai | Ice Cream & Frozen | 1211 | 191 | 0.33 |
+| Bengaluru | Dairy & Bakery | 1451 | 225 | -3.45 |
+| Mumbai | Personal Care & Household | 934 | 143 | -4.05 |
+| Bengaluru | Personal Care & Household | 943 | 142 | -6.47 |
+| Bengaluru | Grocery & Staples | 2704 | 404 | -21.73 |
+| Bengaluru | Snacks & Beverages | 1645 | 231 | -28.00 |
+| Mumbai | Snacks & Beverages | 1648 | 228 | -31.47 |
+| Bengaluru | Fruits & Vegetables | 1906 | 267 | -33.09 |
+| Mumbai | Dairy & Bakery | 1461 | 184 | -46.03 |
+| Mumbai | Grocery & Staples | 2725 | 380 | -49.04 |
+
 Largest pattern from each required family
 Family	Segment	Delivered orders	Late orders	Compliance	Excess late orders
 Day-part	Evening	7387	2197	70.26%	1033.95

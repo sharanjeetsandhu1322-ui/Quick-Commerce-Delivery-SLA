@@ -15,7 +15,14 @@ WITH cluster_summary AS (
                 WHEN delivery_minutes > 10 THEN 1
                 ELSE 0
             END) / COUNT(*), 2
-        ) AS late_rate_pct
+        ) AS late_rate_pct,
+
+        ROUND(
+            100.0 * SUM(CASE
+                WHEN delivery_minutes <= 10 THEN 1
+                ELSE 0
+            END) / COUNT(*), 2
+        ) AS compliance_pct
 
     FROM orders
     WHERE status = 'delivered'
@@ -35,4 +42,3 @@ ranked_clusters AS (
 SELECT *
 FROM ranked_clusters
 ORDER BY city, worst_rank;
-
