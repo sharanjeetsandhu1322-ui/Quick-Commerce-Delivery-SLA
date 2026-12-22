@@ -179,22 +179,28 @@ Clusters were ranked within each city using a CTE and `DENSE_RANK() OVER (PARTIT
 
 Bengaluru Whitefield stands apart: its 25.54% late rate is much higher than the other Bengaluru clusters, which range from 11.47% to 11.69%. Mumbai's ranks are mathematically valid but the rates are tightly grouped (16.28%–16.57%), so the small rank differences should not be treated as a meaningful operational separation without further evidence.
 ## B3 — Product Category Analysis (Pandas)
-Category-wise compliance
-Category	Delivered	On-time	Compliance
-Fruits & Vegetables	3874	3102	80.07%
-Ice Cream & Frozen	2387	1983	83.07%
-Personal Care & Household	1877	1592	84.82%
-Grocery & Staples	5429	4645	85.56%
-Dairy & Bakery	2912	2503	85.95%
-Snacks & Beverages	3293	2834	86.06%
+
+### Category-wise Compliance
+
+| Category | Delivered Orders | On-time Orders | Compliance |
+|---|---:|---:|---:|
+| Fruits & Vegetables | 3874 | 3102 | 80.07% |
+| Ice Cream & Frozen | 2387 | 1983 | 83.07% |
+| Personal Care & Household | 1877 | 1592 | 84.82% |
+| Grocery & Staples | 5429 | 4645 | 85.56% |
+| Dairy & Bakery | 2912 | 2503 | 85.95% |
+| Snacks & Beverages | 3293 | 2834 | 86.06% |
 
 The two weakest categories are Fruits & Vegetables and Ice Cream & Frozen.
-Weakest categories by city and time
-Category	City	Evening compliance	Other-hours compliance
-Fruits & Vegetables	Bengaluru	69.93%	93.23%
-Fruits & Vegetables	Mumbai	53.38%	84.37%
-Ice Cream & Frozen	Bengaluru	71.11%	92.55%
-Ice Cream & Frozen	Mumbai	73.54%	94.75%
+
+### Weakest Categories by City and Time
+
+| Category | City | Evening Compliance | Other-hours Compliance |
+|---|---|---:|---:|
+| Fruits & Vegetables | Bengaluru | 69.93% | 93.23% |
+| Fruits & Vegetables | Mumbai | 53.38% | 84.37% |
+| Ice Cream & Frozen | Bengaluru | 71.11% | 92.55% |
+| Ice Cream & Frozen | Mumbai | 73.54% | 94.75% |
 
 Both categories perform worse in Evening than in other hours in both cities. The weakness therefore persists across the city split, but is particularly concentrated in Evening; this suggests the time-of-day pattern is an important part of the category result and does not establish a product-handling cause.
 ## B4 — Top Three Bottleneck Patterns
