@@ -80,35 +80,45 @@ Compliance using < 10: 83.38%
 Compliance using <= 10: 84.26%
 
 The published definition is <= 10 because the assignment explicitly defines an order delivered in exactly 10 minutes as on time. The symbol matters: 173 orders sit exactly at 10 minutes and are included only when the inclusive rule is used.
-## A3 — Baseline in SQL and Pandas
+### A3 — Baseline in SQL and Pandas
 
-The cleaned dataset was loaded into SQLite through analysis.py. Queries are stored in the sql/ folder.
-Overall SQL result
-delivered_orders  on_time_orders  late_orders  sla_compliance_pct
-19772             16659           3113         84.26
-City-wise SQL result
-city       delivered_orders  on_time_orders  compliance_pct
-Bengaluru  9825              8343            84.92
-Mumbai     9947              8316            83.60
+The cleaned dataset was loaded into SQLite through `analysis.py`. Queries are stored in the `sql/` folder.
+
+### Overall SQL Result
+
+| Delivered Orders | On-time Orders | Late Orders | SLA Compliance |
+|---:|---:|---:|---:|
+| 19772 | 16659 | 3113 | 84.26% |
+
+### City-wise SQL Result
+
+| City | Delivered Orders | On-time Orders | Compliance |
+|---|---:|---:|---:|
+| Bengaluru | 9825 | 8343 | 84.92% |
+| Mumbai | 9947 | 8316 | 83.60% |
 
 Both cities are below the 90% target.
-Weekly SQL result
 
-STRFTIME('%W', order_ts) returns week-of-year values 44 to 47 for this dataset. These correspond to study weeks 1 to 4.
-week_number  delivered_orders  on_time_orders  compliance_pct
-44           4936              4270            86.51
-45           4960              4242            85.52
-46           4935              4132            83.73
-47           4941              4015            81.26
+### Weekly SQL Result
+
+`STRFTIME('%W', order_ts)` returns week-of-year values 44 to 47 for this dataset. These correspond to study weeks 1 to 4.
+
+| Week Number | Delivered Orders | On-time Orders | Compliance |
+|---:|---:|---:|---:|
+| 44 | 4936 | 4270 | 86.51% |
+| 45 | 4960 | 4242 | 85.52% |
+| 46 | 4935 | 4132 | 83.73% |
+| 47 | 4941 | 4015 | 81.26% |
 
 Compliance declined by 5.25 percentage points from study week 1 to study week 4.
-SQL and pandas agreement
+
+### SQL and Pandas Agreement
 
 The overall and city-wise figures were independently reproduced in pandas and compared with the SQLite results. The verified figures agree:
 
-    Overall: 19,772 delivered, 16,659 on time, 84.26%.
-    Bengaluru: 9,825 delivered, 8,343 on time, 84.92%.
-    Mumbai: 9,947 delivered, 8,316 on time, 83.60%.
+- Overall: 19,772 delivered, 16,659 on time, 84.26%.
+- Bengaluru: 9,825 delivered, 8,343 on time, 84.92%.
+- Mumbai: 9,947 delivered, 8,316 on time, 83.60%.
 
 ## A4 — Stakeholder Analysis
 
